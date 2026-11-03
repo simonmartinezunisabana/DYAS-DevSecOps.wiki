@@ -9,7 +9,7 @@ La imagen es `ghcr.io/simonmartinezunisabana/dyas-devsecops` y cada publicación
 ![Captura 09 – Imagen 1.0.0 y sha-... en GHCR](images/09.png)
 ![Captura 21 – Imagen 1.1.0 y sha-... en GHCR](images/21.png)
 
-**Incidente en la primera publicación.** El job *Publicar la imagen en GHCR* falló con `error from registry: denied` justo después de subir las capas. El workflow estaba bien (el login usa `GITHUB_TOKEN` y el job declara `packages: write`): el problema estaba en los **ajustes del paquete** `dyas-devsecops`, que ya existía en mi cuenta, y no en el workflow. Se corrigió desde la página del paquete (*Package settings*) **[COMPLETAR: ajuste exacto que lo resolvió, por ejemplo el acceso del repositorio en *Manage Actions access*]** y se volvió a ejecutar el job con *Re-run failed jobs*.
+**Incidente en la primera publicación.** El job *Publicar la imagen en GHCR* falló con `error from registry: denied` justo después de subir las capas. El workflow estaba bien: el login usa `GITHUB_TOKEN` y el job declara `packages: write`. Revisé la página del paquete `dyas-devsecops` en mi cuenta (aparecía con mi usuario como administrador), **sin cambiar ningún ajuste**, y al volver a ejecutar el job con *Re-run failed jobs* la publicación pasó. No confirmé la causa exacta; lo más probable es que fuera la creación del paquete: el primer `push` lo crea y le asigna sus permisos al terminar, y el rechazo llegó en ese momento. Lo que deja es el orden para diagnosticar un `denied`: primero los permisos del job y el login, después el paquete, y solo al final el código del workflow.
 
 ## Runner autohospedado
 
